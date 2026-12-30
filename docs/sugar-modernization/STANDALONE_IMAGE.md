@@ -24,7 +24,9 @@ when it is absent the packaged tree is used directly.
 ## Build
 
 The archive is generated from a completed pinned guest build and is kept out
-of Git. It can be recreated from a guest-local checkout: the development
+of Git. The usual way to recreate it is `scripts/container-build-runtime.sh`,
+which needs no VM (see [Building](../building.md)). It can also be recreated
+from a guest-local checkout: the development
 share is not required to build or run the exported image. Use an Aspartame
 build guest with the profile's GTK4/wlroots/compiler dependencies installed.
 The build guest and ISO package set must use a compatible Python version and

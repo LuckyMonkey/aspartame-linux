@@ -203,9 +203,11 @@ make iso                  # bootable Arch image
 make run                  # QEMU reference VM
 ```
 
+No VM, no Arch host and no sudo? Use the [container build](docs/building.md#build-in-a-container-no-vm).
+
 `make iso` asks for sudo once and builds inside an Arch chroot. The image is written to `aspartame-build/artifacts/out/aspartame-YYYY.MM.DD-x86_64.iso` on the build volume.
 
-The ISO embeds the GTK4 runtime at `/usr/lib/aspartame/gtk4-preview`, built from the archive staged as `aspartame-build/artifacts/gtk4-preview-standalone.tar.gz`. Its `STANDALONE-MANIFEST` records that archive's SHA-256. The build refuses a stale archive that does not contain the current `0300`/`0301` patches. Export a fresh one from the dev guest with `scripts/sugar-gtk4-export.sh`. During development, the pinned checkouts are mounted from the `aspartame-dev` share instead.
+The ISO embeds the GTK4 runtime at `/usr/lib/aspartame/gtk4-preview`, built from the archive staged as `aspartame-build/artifacts/gtk4-preview-standalone.tar.gz`. Its `STANDALONE-MANIFEST` records that archive's SHA-256. The build refuses a stale archive that does not contain the current `0300`/`0301` patches. Make a fresh one with `scripts/container-build-runtime.sh`, or export it from the dev guest with `scripts/sugar-gtk4-export.sh`. During development, the pinned checkouts are mounted from the `aspartame-dev` share instead.
 
 Useful overrides:
 

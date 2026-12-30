@@ -1,7 +1,8 @@
 # GTK4 preview bootstrap
 
-This path runs **inside the Aspartame development VM only**. The entry scripts
-reject execution outside an image with `IMAGE_ID=aspartame`. They do not
+This path runs **inside the Aspartame development VM, or inside the build
+container** started by `scripts/container-build-runtime.sh`. The entry scripts
+reject execution anywhere else. They do not
 install or configure a host Wayland session.
 
 The ISO profile supplies current Arch GTK4, PyGObject, Wayland, wlroots 0.20,
