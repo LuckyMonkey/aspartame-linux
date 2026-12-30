@@ -47,9 +47,9 @@ Without a VM, from a clean clone (details: `docs/building.md`):
 - Keep copies of `out/` in two places. Losing the only copy is what made this
   path necessary.
 
-The older path still works where an Arch build root and a guest exist: export
-with `scripts/sugar-gtk4-export.sh`, copy the archive to
-`aspartame-build/artifacts/gtk4-preview-standalone.tar.gz`, run `make iso`.
+The older path (`make iso`, from an Arch build root and a guest export) was
+not run for this rebuild. It installs current Arch packages, so expect it to
+pick up Sugar 0.122 until the pin moves.
 
 ## Next
 - Requalify the rebuilt ISO on a machine with KVM: the rows marked "not run"
@@ -58,7 +58,7 @@ with `scripts/sugar-gtk4-export.sh`, copy the archive to
   Write, which saves RTF since `437d7787`.
 - Branch `repin-upstream` moves to sugar `ebbf483` and toolkit `a162f18`. Its
   runtime builds; no ISO was made or booted from it.
-0. **Move the classic Space to Sugar 0.122.** Arch has 0.122-3 and
+- **Move the classic Space to Sugar 0.122.** Arch has 0.122-3 and
    sugar-toolkit-gtk3 0.122-1. Until the overlay, the key grabber patch and
    `sugar-overlay/UPSTREAM` move, images must use an October package set and
    get no newer security fixes.
