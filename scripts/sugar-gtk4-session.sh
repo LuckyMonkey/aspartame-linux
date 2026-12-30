@@ -17,8 +17,10 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
+# Cold starts on slow machines take well over ten seconds; a ready or dead
+# service ends the wait early.
 datastore_ready=0
-for attempt in $(seq 1 30); do
+for attempt in $(seq 1 600); do
     if dbus-send --session --print-reply --dest=org.freedesktop.DBus \
         /org/freedesktop/DBus org.freedesktop.DBus.ListNames 2>/dev/null |
         grep -q "org.laptop.sugar.DataStore"; then

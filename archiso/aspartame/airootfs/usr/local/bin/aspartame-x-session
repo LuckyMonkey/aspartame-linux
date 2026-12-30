@@ -56,7 +56,7 @@ start_classic() {
 start_classic >/tmp/aspartame-classic-session.log 2>&1 &
 classic_pid=$!
 if test -x "$gtk4_space"; then
-    for _ in 1 2 3 4 5 6 7 8 9 10; do
+    for _ in $(seq 1 90); do
         pgrep -u "$(id -u)" -x metacity >/dev/null 2>&1 && break
         sleep 1
     done

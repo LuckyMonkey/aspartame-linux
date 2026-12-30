@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Boot an ISO in headless, silent QEMU inside a container and record how far it
-# gets: serial log, a picture a minute, and the guest's runtime check and
-# lifecycle probes. Without /dev/kvm this is plain emulation and very slow, so
+# gets: serial log, a picture a minute, then the guest's own runtime check,
+# lifecycle, Settings, Chirality and per-Activity probes. BOOT_LIMIT covers the
+# time to the desktop, not the probes. Without /dev/kvm this is plain emulation and very slow, so
 # a pass here is a boot test, not a qualification.
 #
 #   scripts/container-boot-test.sh out/aspartame-YYYY.MM.DD-x86_64.iso
