@@ -39,11 +39,11 @@ def main():
                 result = find(child, pid, expected, depth + 1)
                 if result is not None: return result
         return None
-    def launch(uid="", expected="0 of 6 guesses"):
+    def launch(uid="", expected="Guess 1 of 10"):
         assert journal.LaunchBundle(BUNDLE_ID, uid); pid, aid = wait_for("process", lambda: next(iter(procs()), None)); wait_for("service", lambda: bus.name_has_owner("org.laptop.Activity" + aid)); assert shell.ActivateActivity(aid); return pid, aid, wait_for("visible progress", lambda: find(Atspi.get_desktop(0), pid, expected))
     def stop(pid, aid):
         assert shell.StopActivity(aid); wait_for("exit", lambda: not Path(f"/proc/{pid}").exists()); assert not bus.name_has_owner("org.laptop.Activity" + aid); assert not shell.ActivateActivity(aid)
-    pid, aid, node = launch(); assert "0 of 6 guesses" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid)
-    rows, _ = store.find(dbus.Dictionary({"activity_id": aid}, signature="sv"), dbus.Array(["uid"], signature="s")); assert len(rows) == 1; uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps({"secret": ["red", "blue", "yellow", "green"], "guesses": [["red", "red", "red", "red"]], "current": []}) + "\n")
-    pid, aid, node = launch(uid, "1 of 6 guesses"); assert "1 of 6 guesses" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid); print("mastermind-roundtrip=PASS resume=PASS cleanup=PASS", flush=True)
+    pid, aid, node = launch(); assert "Guess 1 of 10" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid)
+    rows, _ = store.find(dbus.Dictionary({"activity_id": aid}, signature="sv"), dbus.Array(["uid"], signature="s")); assert len(rows) == 1; uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps({"version": 2, "difficulty": 1, "code": [0, 1, 2], "guesses": [[3, 4, 5]], "current": [-1, -1, -1]}) + "\n")
+    pid, aid, node = launch(uid, "Guess 2 of 10"); assert "Guess 2 of 10" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid); print("mastermind-roundtrip=PASS resume=PASS cleanup=PASS", flush=True)
 if __name__ == "__main__": main()

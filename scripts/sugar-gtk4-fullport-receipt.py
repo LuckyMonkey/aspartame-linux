@@ -179,6 +179,17 @@ CANDIDATES = {
         "payload": ['"player": 1', '"version": 2'],
         "resume": (None, "Pieces: player 1 3, player 2 3"),
     },
+    "mastermind": {
+        "bundle": "org.laptop.Mastermind",
+        "marker": "mastermindactivity4.MastermindActivity",
+        # The code is random, so one first guess in 120 wins and fails this
+        # receipt; run it again then.
+        "steps": [("focus", "Code board, hole 1 of 3, empty"), ("key", "1"), ("key", "2"), ("key", "3"),
+                  ("key", "RET"), ("match", r"^\d in the right place, \d right colour"),
+                  ("see", None, "Guess 2 of 10")],
+        "payload": ['"guesses": [[0, 1, 2]]', '"difficulty": 1'],
+        "resume": (None, "Guess 2 of 10"),
+    },
 }
 CORRUPT = b"\xff\xfe not a valid payload \xc3\x28\n"
 

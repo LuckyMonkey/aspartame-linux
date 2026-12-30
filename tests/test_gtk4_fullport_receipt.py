@@ -45,7 +45,7 @@ def test_every_retirement_candidate_has_a_receipt_spec():
     receipt = load(ROOT / 'scripts/sugar-gtk4-fullport-receipt.py')
     assert set(receipt.CANDIDATES) == {'markdown', 'pippy', 'abacus', 'finance', 'jukebox',
                                        'write', 'portfolio', 'playgo', 'mancala', 'implode',
-                                       'reversi'}
+                                       'reversi', 'mastermind'}
     for spec in receipt.CANDIDATES.values():
         kinds = {step[0] for step in spec['steps']}
         assert kinds <= {'focus', 'key', 'type', 'see', 'match', 'journal'}
