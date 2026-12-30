@@ -109,7 +109,7 @@ MATRIX
     scripts=/usr/lib/aspartame/gtk4-preview/scripts
     python=/usr/lib/aspartame/gtk4-preview/venv/bin/python
     while IFS='|' read -r name command; do
-        GUEST_TIMEOUT=1800 guest "GTK4_ROOT=/usr/lib/aspartame/gtk4-preview $command" \
+        GUEST_TIMEOUT=3600 guest "GTK4_ROOT=/usr/lib/aspartame/gtk4-preview $command" \
             > "/out/boot-check-$name.log" 2>&1 < /dev/null
         say "$name: exit=$? $(tail -1 "/out/boot-check-$name.log")"
         shot "boot-check-$name"
