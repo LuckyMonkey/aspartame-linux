@@ -30,14 +30,24 @@ export ASPARTAME_PKG_REPO=/mnt/aspartame-artifacts/repo
 mkdir -p "$ASPARTAME_PKG_REPO"
 "$repo/scripts/build-sugar-toolkit-package.sh"
 
-# mkarchiso has no hook between installing packages and compressing the image.
-# Drop the downloads (about 2 GB) at that point: small build disks need the room.
+# mkarchiso keeps everything until it exits. Small build disks need the room,
+# so free what is finished with before the next large file: the downloads
+# (about 2 GB) before compressing the root, the unpacked root (about 4.5 GB)
+# before writing the ISO.
 cat > /usr/local/bin/mksquashfs <<'EOF'
 #!/bin/sh
 rm -rf /var/cache/pacman/pkg/*
 exec /usr/bin/mksquashfs "$@"
 EOF
-chmod 0755 /usr/local/bin/mksquashfs
+cat > /usr/local/bin/xorriso <<'EOF'
+#!/bin/sh
+work=/work/mkarchiso
+if [ -s "$work/iso/arch/x86_64/airootfs.sfs" ] && ! grep -q " $work/x86_64/" /proc/mounts; then
+    rm -rf "$work/x86_64/airootfs"
+fi
+exec /usr/bin/xorriso "$@"
+EOF
+chmod 0755 /usr/local/bin/mksquashfs /usr/local/bin/xorriso
 export PATH="/usr/local/bin:$PATH"
 
 PROFILE=$repo/archiso/aspartame OUT_DIR=/out WORK_DIR=/work/mkarchiso \
