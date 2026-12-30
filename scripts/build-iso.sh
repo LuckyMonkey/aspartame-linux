@@ -197,4 +197,5 @@ done
 printf 'standalone-preview=%s\n' "$(sha256sum "$preview_archive" | awk '{print $1}')" \
     > "$preview_root/gtk4-preview/STANDALONE-MANIFEST"
 
-mkarchiso -v -w "$WORK_DIR" -o "$OUT_DIR" "$profile_stage"
+# MKARCHISO_OPTIONS=-r frees the work folder on small build disks.
+mkarchiso -v ${MKARCHISO_OPTIONS:-} -w "$WORK_DIR" -o "$OUT_DIR" "$profile_stage"

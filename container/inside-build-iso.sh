@@ -30,31 +30,24 @@ export ASPARTAME_PKG_REPO=/mnt/aspartame-artifacts/repo
 mkdir -p "$ASPARTAME_PKG_REPO"
 "$repo/scripts/build-sugar-toolkit-package.sh"
 
-# mkarchiso keeps everything until it exits. Small build disks need the room,
-# so free what is finished with before the next large file: the downloads
-# (about 2 GB) before compressing the root, the unpacked root (about 4.5 GB)
-# before writing the ISO.
+# Small build disks need the room, so free what is finished with before the
+# next large file. mkarchiso -r drops the unpacked root (about 4.5 GB) before
+# writing the ISO; the downloads (about 2 GB) have no option, so drop them
+# just before the root is compressed.
 cat > /usr/local/bin/mksquashfs <<'EOF'
 #!/bin/sh
 rm -rf /var/cache/pacman/pkg/*
 exec /usr/bin/mksquashfs "$@"
 EOF
-cat > /usr/local/bin/xorriso <<'EOF'
-#!/bin/sh
-work=/work/mkarchiso
-if [ -s "$work/iso/arch/x86_64/airootfs.sfs" ] && ! grep -q " $work/x86_64/" /proc/mounts; then
-    rm -rf "$work/x86_64/airootfs"
-fi
-exec /usr/bin/xorriso "$@"
-EOF
-chmod 0755 /usr/local/bin/mksquashfs /usr/local/bin/xorriso
+chmod 0755 /usr/local/bin/mksquashfs
 export PATH="/usr/local/bin:$PATH"
 
-PROFILE=$repo/archiso/aspartame OUT_DIR=/out WORK_DIR=/work/mkarchiso \
+MKARCHISO_OPTIONS=-r PROFILE=$repo/archiso/aspartame OUT_DIR=/out WORK_DIR=/work/mkarchiso \
     GTK4_PREVIEW_ARCHIVE=$archive "$repo/scripts/build-iso.sh"
 
 owner=${HOST_OWNER:-0:0}
 chown "$owner" /out/aspartame-*.iso
-{ cat /etc/aspartame-build-container; cat /work/mkarchiso/iso/arch/pkglist.x86_64.txt; } \
-    > /tmp/packages.txt
+xorriso -osirrox on -indev "$(ls -t /out/aspartame-*.iso | head -1)" \
+    -extract /arch/pkglist.x86_64.txt /tmp/pkglist.txt
+cat /etc/aspartame-build-container /tmp/pkglist.txt > /tmp/packages.txt
 install -m 0644 -o "${owner%:*}" -g "${owner#*:}" /tmp/packages.txt /out/iso-packages.txt
