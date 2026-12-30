@@ -1,0 +1,14 @@
+# Host test suite in a clean Arch container, on current Arch packages.
+#   docker build -t aspartame-test -f tests/Containerfile tests/
+#   docker run --rm --network none -v "$PWD":/src:ro aspartame-test
+# Runs as an ordinary user: the GTK4 runtime check refuses root on purpose.
+# Xvfb gives the GTK tests a private display (see conftest.py); without it they skip or crash.
+FROM archlinux:base
+RUN pacman -Syu --noconfirm --needed \
+        python python-pytest python-pytest-xdist python-gobject python-cairo python-numpy \
+        gtk3 gtk4 gtksourceview5 vte4 webkitgtk-6.0 ttf-dejavu xorg-server-xvfb \
+        gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugin-gtk4 \
+        git make diffutils patch \
+    && pacman -Scc --noconfirm && useradd -m tester
+USER tester
+CMD ["sh", "-c", "cp -r /src /tmp/t && cd /tmp/t && git config --global --add safe.directory /tmp/t && python -m pytest -q -n 2 -rs tests"]
