@@ -45,7 +45,9 @@ cd "$build_dir"
 # has no password-bearing sudo/su session in the chroot.
 makepkg --force --nodeps --noconfirm
 
-built=$(ls -1t "$build_dir"/*.pkg.tar.* 2>/dev/null | head -1)
+# makepkg may also write a -debug package; publishing that one instead would
+# leave the image with Arch's stock toolkit and no error.
+built=$(ls -1t "$build_dir"/*.pkg.tar.* 2>/dev/null | grep -v -- '-debug-' | head -1)
 test -n "$built" || { echo 'makepkg produced no package' >&2; exit 1; }
 
 mkdir -p "$repo_dir"

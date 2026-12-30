@@ -3,7 +3,7 @@
 # build needs. No VM and no sudo; needs Docker, about 6 GB of disk and network.
 #
 #   scripts/container-build-runtime.sh
-#   ARCH_SNAPSHOT=2026/12/28 OUT_DIR=/path/to/out scripts/container-build-runtime.sh
+#   OUT_DIR=/path/to/out scripts/container-build-runtime.sh
 #
 # Writes to OUT_DIR (default out/): gtk4-preview-standalone.tar.gz,
 # runtime-pins.tsv, runtime-packages.txt and container-runtime.log.

@@ -20,7 +20,6 @@ silently using a non-Arch substitute.
 From a clean clone, on any x86_64 Linux machine with Docker:
 
 ```sh
-export ARCH_SNAPSHOT=2026/12/28   # optional: an Arch Linux Archive date
 scripts/container-build-runtime.sh   # -> out/gtk4-preview-standalone.tar.gz
 scripts/container-build-iso.sh       # -> out/aspartame-YYYY.MM.DD-x86_64.iso
 scripts/container-boot-test.sh out/aspartame-*.iso   # headless QEMU, silent
@@ -33,9 +32,12 @@ scripts/container-boot-test.sh out/aspartame-*.iso   # headless QEMU, silent
   the container engine's own marker (`scripts/lib/build-environment.sh`).
 - The ISO step runs a **privileged** container, because `mkarchiso` mounts
   file systems. Use a disposable build machine.
-- With `ARCH_SNAPSHOT`, the container and the ISO install the same package
-  versions. Without it, build both on the same day: the ISO step refuses a
-  runtime made for another Python version.
+- Packages come from one Arch Linux Archive date (`ARCH_SNAPSHOT`, default
+  2026/10/23), so the container and the ISO install the same versions.
+  Current Arch has Sugar 0.122, and the classic Space's patches are pinned to
+  0.121-7; the ISO step refuses a snapshot whose Sugar differs from
+  `sugar-overlay/UPSTREAM`, a runtime made for another Python version, and an
+  image without the rebuilt `sugar-toolkit-gtk3`.
 - Plan for about 15 GB of free disk. `OUT_DIR` moves the output folder.
 - Outputs beside the archives: `runtime-pins.tsv`, `runtime-packages.txt`,
   `iso-packages.txt` and the two build logs.

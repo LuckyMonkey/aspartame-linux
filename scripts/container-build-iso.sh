@@ -5,9 +5,9 @@
 # disposable build machine. Needs about 16 GB of free disk.
 #
 #   scripts/container-build-iso.sh
-#   ARCH_SNAPSHOT=2026/12/28 OUT_DIR=/path/to/out scripts/container-build-iso.sh
+#   OUT_DIR=/path/to/out scripts/container-build-iso.sh
 #
-# Use the same ARCH_SNAPSHOT as for the runtime. Writes the ISO,
+# If you set ARCH_SNAPSHOT, use the same one as for the runtime. Writes the ISO,
 # iso-packages.txt and container-iso.log to OUT_DIR (default out/).
 set -euo pipefail
 project_root=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)

@@ -31,6 +31,12 @@ def test_container_entry_scripts_check_where_they_run(script):
     assert guard < text.index("pacman" if "iso" in script else "install -d")
 
 
+def test_toolkit_build_publishes_the_package_not_its_debug_symbols():
+    text = (ROOT / "scripts/build-sugar-toolkit-package.sh").read_text()
+    pick = next(line for line in text.splitlines() if line.startswith("built="))
+    assert "grep -v -- '-debug-'" in pick
+
+
 def test_only_the_iso_step_is_privileged():
     assert "--privileged" not in (ROOT / "scripts/container-build-runtime.sh").read_text()
     assert "--privileged" in (ROOT / "scripts/container-build-iso.sh").read_text()
