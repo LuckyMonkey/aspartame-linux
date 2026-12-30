@@ -1,0 +1,5 @@
+# QEMU for scripts/container-boot-test.sh. Headless and silent: no display,
+# no audio backend.
+FROM archlinux:base
+RUN pacman -Syu --noconfirm --needed qemu-base openssh sshpass python imagemagick \
+    && rm -f /var/cache/pacman/pkg/*
