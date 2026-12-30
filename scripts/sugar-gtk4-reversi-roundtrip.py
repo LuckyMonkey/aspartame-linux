@@ -46,7 +46,7 @@ def main():
     pid, aid, node = launch(); stop(pid, aid)
     rows, _ = store.find(dbus.Dictionary({"activity_id": aid}, signature="sv"), dbus.Array(["uid"], signature="s")); assert len(rows) == 1
     uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); board = [[0] * 8 for _ in range(8)]; board[0][0] = board[0][1] = board[1][0] = board[3][3] = board[4][4] = 1; board[3][4] = board[4][3] = 2
-    filename.write_text(json.dumps({"board": board, "player": 2}) + "\n")
-    pid, aid, node = launch(uid); count_node = wait_for("restored score", lambda: find(Atspi.get_desktop(0), pid, "Black 5")); assert "Black 5" in Atspi.Text.get_text(count_node, 0, -1); stop(pid, aid)
+    filename.write_text(json.dumps({"board": board, "player": 2}) + "\n")  # as the first GTK4 version saved it
+    pid, aid, node = launch(uid); count_node = wait_for("restored score", lambda: find(Atspi.get_desktop(0), pid, "player 2 2")); assert "player 1 5, player 2 2" in Atspi.Text.get_text(count_node, 0, -1); stop(pid, aid)
     print("reversi-roundtrip=PASS resume=PASS cleanup=PASS", flush=True)
 if __name__ == "__main__": main()

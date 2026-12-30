@@ -168,6 +168,17 @@ CANDIDATES = {
         "payload": ['"Implode save game"', '"difficulty": 1'],
         "resume": (None, "Medium"),
     },
+    "reversi": {
+        "bundle": "net.coderanger.olpc.reversi",
+        "marker": "reversiactivity4.ReversiActivity",
+        # The board is named after the square under its marker.
+        "steps": [("focus", "Reversi board, column 4, row 3, can be played"), ("key", "RET"),
+                  ("see", None, "Player 1 turned over 1. Player 2: put a piece"),
+                  ("key", "LEFT"), ("key", "RET"),
+                  ("see", None, "Player 2 turned over 1. Player 1: put a piece")],
+        "payload": ['"player": 1', '"version": 2'],
+        "resume": (None, "Pieces: player 1 3, player 2 3"),
+    },
 }
 CORRUPT = b"\xff\xfe not a valid payload \xc3\x28\n"
 
