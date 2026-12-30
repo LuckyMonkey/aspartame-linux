@@ -1,0 +1,29 @@
+# Build container for the GTK4 runtime and the ISO: Arch with the packages the
+# Aspartame image itself installs, the `aspartame` user and its paths.
+# Built and run by scripts/container-build-runtime.sh and
+# scripts/container-build-iso.sh; the build context is archiso/aspartame.
+FROM archlinux:base
+
+# Optional Arch Linux Archive date (YYYY/MM/DD). With it, this image and the
+# ISO install the same package versions, today or later. Empty means the
+# current mirrors.
+ARG ARCH_SNAPSHOT=
+
+COPY packages.x86_64 /usr/local/share/aspartame-packages.x86_64
+
+# Left out of the container because no build step uses them: the kernel, the
+# firmware and Firefox. mkarchiso still installs them into the image.
+# sugar-toolkit-gtk3 is rebuilt locally (stock arrives as a dependency).
+RUN set -eu; \
+    if [ -n "$ARCH_SNAPSHOT" ]; then \
+        echo "Server = https://archive.archlinux.org/repos/$ARCH_SNAPSHOT/\$repo/os/\$arch" \
+            > /etc/pacman.d/mirrorlist; \
+    fi; \
+    packages=$(awk '!/^[[:space:]]*#/ && NF {print $1}' \
+        /usr/local/share/aspartame-packages.x86_64 | \
+        grep -vxE 'linux|linux-firmware|firefox|sugar-toolkit-gtk3'); \
+    pacman -Syyuu --noconfirm; \
+    pacman -S --needed --noconfirm archiso git $packages; \
+    pacman -Scc --noconfirm; \
+    useradd --create-home --shell /bin/bash aspartame; \
+    printf 'snapshot=%s\n' "${ARCH_SNAPSHOT:-current}" > /etc/aspartame-build-container

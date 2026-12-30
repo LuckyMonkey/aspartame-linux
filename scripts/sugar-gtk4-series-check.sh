@@ -8,12 +8,12 @@ set -euo pipefail
 # reverse-applies, so it can report success while the series itself no
 # longer reconstructs the preview.
 #
-# Guest-only: it needs the source checkouts that sugar-gtk4-init.sh made.
+# Guest or build container only: it needs the source checkouts that
+# sugar-gtk4-init.sh made.
 
-if ! grep -qx 'IMAGE_ID=aspartame' /etc/os-release; then
-    echo 'This check is guest-only; run it inside the Aspartame development VM.' >&2
-    exit 2
-fi
+source "$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/lib/build-environment.sh"
+aspartame_require_build_environment \
+    'This check is guest-only; run it inside the Aspartame development VM.' || exit 2
 
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 root=${GTK4_ROOT:-/home/aspartame/Development/gtk4-preview}

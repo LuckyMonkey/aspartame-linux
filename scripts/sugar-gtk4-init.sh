@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if ! grep -qx 'IMAGE_ID=aspartame' /etc/os-release; then
-    echo 'This launcher is guest-only; run it inside the Aspartame development VM.' >&2
-    exit 2
-fi
+source "$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/lib/build-environment.sh"
+aspartame_require_build_environment \
+    'This launcher is guest-only; run it inside the Aspartame development VM.' || exit 2
 
 root=${1:-${GTK4_ROOT:-/home/aspartame/Development/gtk4-preview}}
 mkdir -p "$root/sources" "$root/build" "$root/logs"

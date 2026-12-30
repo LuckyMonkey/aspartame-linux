@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if ! grep -qx 'IMAGE_ID=aspartame' /etc/os-release; then
-    echo 'This build is guest-only; run it inside the Aspartame development VM.' >&2
-    exit 2
-fi
+source "$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/lib/build-environment.sh"
+aspartame_require_build_environment \
+    'This build is guest-only; run it inside the Aspartame development VM.' || exit 2
 
 # The image's stable-Activity bridge deliberately pins GTK3 from
 # sitecustomize. Mark every preview subprocess before Python starts so GTK4
