@@ -45,7 +45,7 @@ def main():
         assert shell.StopActivity(aid); wait_for("exit", lambda: not Path(f"/proc/{pid}").exists()); assert not bus.name_has_owner("org.laptop.Activity" + aid); assert not shell.ActivateActivity(aid)
     pid, aid, node = launch(); stop(pid, aid)
     rows, _ = store.find(dbus.Dictionary({"activity_id": aid}, signature="sv"), dbus.Array(["uid"], signature="s")); assert len(rows) == 1
-    uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps({"blocks": [None, 0, None, 1, None, 2, None, None, None]}) + "\n")
-    pid, aid, node = launch(uid, "3 blocks remain"); assert "3 blocks remain" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid)
+    uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps(["Implode save game", [1, 0], {"difficulty": 0, "seed": 1, "size": [8, 6], "fragmentation": 0, "board": [3, 2, 1, 1, 1, 2, 2, 2], "undo_stack": [], "redo_stack": [], "win_draw_flag": False, "win_color": 0, "winning_moves": [[0, 1], [0, 0]]}]) + "\n")
+    pid, aid, node = launch(uid, "6 blocks left"); assert "6 blocks left" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid)
     print("implode-roundtrip=PASS resume=PASS cleanup=PASS", flush=True)
 if __name__ == "__main__": main()

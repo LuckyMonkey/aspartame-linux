@@ -145,6 +145,29 @@ CANDIDATES = {
         "payload": ['"moves": [[9, 9], [10, 9]]', '"size": 19'],
         "resume": (None, "Black to play."),
     },
+    "mancala": {
+        "bundle": "mulawa.Mancala",
+        "marker": "mancalaactivity4.MancalaActivity",
+        # Two players, so that nothing moves by itself while the receipt reads the board.
+        "steps": [("focus", "the wizard"), ("key", "SPACE"), ("key", "DOWN"), ("key", "RET"),
+                  ("see", None, "Player 1: choose a dish in the bottom row."),
+                  ("focus", "New game"), ("key", "SPACE"), ("key", "SHIFT+TAB"), ("key", "1"),
+                  ("match", r"^Player 1 played dish 1.*choose a dish")],
+        "payload": ['"opponent": "player"', '"version": 2'],
+        "resume": (None, "Games won: player 1 0, player 2 0"),
+    },
+    "implode": {
+        "bundle": "com.jotaro.ImplodeActivity",
+        "marker": "implodeactivity4.ImplodeActivity",
+        # Every puzzle is random; the marker starts at the bottom left, where
+        # a group is not certain, so this only proves keys and saving.
+        "steps": [("focus", "Easy"), ("key", "SPACE"), ("key", "DOWN"), ("key", "RET"),
+                  ("see", None, "A new medium puzzle. It can be solved."),
+                  ("focus", "New puzzle"), ("key", "SPACE"),
+                  ("see", None, "A new puzzle. It can be solved.")],
+        "payload": ['"Implode save game"', '"difficulty": 1'],
+        "resume": (None, "Medium"),
+    },
 }
 CORRUPT = b"\xff\xfe not a valid payload \xc3\x28\n"
 

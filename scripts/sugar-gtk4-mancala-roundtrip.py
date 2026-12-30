@@ -45,7 +45,7 @@ def main():
         assert shell.StopActivity(aid); wait_for("exit", lambda: not Path(f"/proc/{pid}").exists()); assert not bus.name_has_owner("org.laptop.Activity" + aid); assert not shell.ActivateActivity(aid)
     pid, aid, node = launch(); stop(pid, aid)
     rows, _ = store.find(dbus.Dictionary({"activity_id": aid}, signature="sv"), dbus.Array(["uid"], signature="s")); assert len(rows) == 1
-    uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps({"pits": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "stores": [12, 34], "turn": 1}) + "\n")
-    pid, aid, node = launch(uid); count_node = wait_for("restored store", lambda: find(Atspi.get_desktop(0), pid, "34")); assert "34" in Atspi.Text.get_text(count_node, 0, -1); stop(pid, aid)
+    uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps({"version": 2, "dishes": [9, 1, 2, 3, 4, 5, 0, 10, 0, 1, 2, 3, 4, 4], "turn": 0, "wins": [12, 34], "opponent": "wizard"}) + "\n")
+    pid, aid, node = launch(uid); count_node = wait_for("restored games won", lambda: find(Atspi.get_desktop(0), pid, "34")); assert "34" in Atspi.Text.get_text(count_node, 0, -1); stop(pid, aid)
     print("mancala-roundtrip=PASS resume=PASS cleanup=PASS", flush=True)
 if __name__ == "__main__": main()

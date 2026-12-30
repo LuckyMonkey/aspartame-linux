@@ -6,5 +6,5 @@ icon = activity-implode
 activity_version = 21
 show_launcher = yes
 license = GPLv3+
-summary = Clear matching blocks in a grid
+summary = Remove groups of touching blocks until the board is empty
 tags = Game;Puzzle
