@@ -134,6 +134,17 @@ CANDIDATES = {
         "journal": ["Volcano model"],
         "resume": ("Slide title", "Volcano model"),
     },
+    "playgo": {
+        "bundle": "org.laptop.PlayGo",
+        "marker": "playgoactivity4.PlayGoActivity",
+        # The board is named after the point under its marker.
+        "steps": [("focus", "Go board, K10, empty"), ("key", "RET"),
+                  ("see", None, "Black played K10. White to play."),
+                  ("key", "RIGHT"), ("key", "RET"),
+                  ("see", None, "White played L10. Black to play.")],
+        "payload": ['"moves": [[9, 9], [10, 9]]', '"size": 19'],
+        "resume": (None, "Black to play."),
+    },
 }
 CORRUPT = b"\xff\xfe not a valid payload \xc3\x28\n"
 
