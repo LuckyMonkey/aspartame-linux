@@ -1,5 +1,5 @@
 Aspartame downstream delta for sugar, rebased onto Sugar PR #1106 at
-beaae56c23acab8781525319d4da2884082ab0e7 (2026-10-22).
+ebbf483dd85f2ffad9ef10fdd241e85036a11173 (2026-12-29).
 
 Generated from the verified guest preview checkout (October 5 build plus
 0058, 0112z and 0203), rebased onto the new upstream head. It folds every
@@ -8,7 +8,7 @@ converts src/jarabe/main.py and src/jarabe/frame/framewindow.py back to LF:
 upstream commits 9103057/beaae56 accidentally introduced CRLF line endings.
 Regenerate with scripts/sugar-gtk4-rebase.sh; never hand-edit hunks.
 diff --git a/extensions/cpsection/aboutcomputer/model.py b/extensions/cpsection/aboutcomputer/model.py
-index 5065b35..eb9ae3d 100644
+index 5065b357..eb9ae3d6 100644
 --- a/extensions/cpsection/aboutcomputer/model.py
 +++ b/extensions/cpsection/aboutcomputer/model.py
 @@ -16,6 +16,7 @@
@@ -43,7 +43,7 @@ index 5065b35..eb9ae3d 100644
          build_no = _not_available
  
 diff --git a/extensions/cpsection/language/view.py b/extensions/cpsection/language/view.py
-index e9b9f01..2bfea86 100644
+index e9b9f013..2bfea861 100644
 --- a/extensions/cpsection/language/view.py
 +++ b/extensions/cpsection/language/view.py
 @@ -66,6 +66,9 @@ class Language(SectionView):
@@ -57,10 +57,10 @@ index e9b9f01..2bfea86 100644
  
          for language, country, code in self._available_locales:
 diff --git a/src/jarabe/controlpanel/gui.py b/src/jarabe/controlpanel/gui.py
-index 752dc4a..73bf81d 100644
+index 74441a1a..3b9bf434 100644
 --- a/src/jarabe/controlpanel/gui.py
 +++ b/src/jarabe/controlpanel/gui.py
-@@ -86,8 +86,18 @@ class ControlPanel(Gtk.Window):
+@@ -98,8 +98,18 @@ class ControlPanel(Gtk.Window):
  
          key_controller = Gtk.EventControllerKey()
          key_controller.connect('key-pressed', self.__key_press_event_cb)
@@ -79,7 +79,7 @@ index 752dc4a..73bf81d 100644
          self._toolbar = None
          self._canvas = None
          self._table = None
-@@ -196,8 +206,8 @@ class ControlPanel(Gtk.Window):
+@@ -208,8 +218,8 @@ class ControlPanel(Gtk.Window):
          sh = self._get_screen_height()
          self._max_columns = int(0.285 * (float(sw) / style.GRID_CELL_SIZE - 3))
          offset = style.GRID_CELL_SIZE
@@ -90,7 +90,7 @@ index 752dc4a..73bf81d 100644
          self.set_size_request(width, height)
          self.set_default_size(width, height)
          if hasattr(self, '_table') and self._table is not None:
-@@ -333,13 +343,18 @@ class ControlPanel(Gtk.Window):
+@@ -345,13 +355,18 @@ class ControlPanel(Gtk.Window):
          self.grab_focus()
  
      def __key_press_event_cb(self, controller, keyval, keycode, state):
@@ -112,7 +112,7 @@ index 752dc4a..73bf81d 100644
                  self.__stop_clicked_cb(None)
                  self.close()
              else:
-@@ -350,11 +365,25 @@ class ControlPanel(Gtk.Window):
+@@ -362,11 +377,25 @@ class ControlPanel(Gtk.Window):
          if not self.is_active():
              self.present()
  
@@ -141,7 +141,7 @@ index 752dc4a..73bf81d 100644
      def __clear_icon_pressed_cb(self, entry, icon_pos, event=None):
          self.grab_focus()
  
-@@ -456,6 +485,32 @@ class ControlPanel(Gtk.Window):
+@@ -468,6 +497,32 @@ class ControlPanel(Gtk.Window):
                  except Exception:
                      logging.exception('Exception while loading extension:')
  
@@ -174,7 +174,7 @@ index 752dc4a..73bf81d 100644
          return options
  
      def __cancel_clicked_cb(self, widget):
-@@ -628,28 +683,36 @@ class _SectionIcon(Gtk.Box):
+@@ -640,28 +695,36 @@ class _SectionIcon(Gtk.Box):
          self.set_hexpand(True)
          self.set_vexpand(True)
  
@@ -221,7 +221,7 @@ index 752dc4a..73bf81d 100644
          return self._icon
  
 diff --git a/src/jarabe/desktop/activitieslist.py b/src/jarabe/desktop/activitieslist.py
-index dcb50c4..038da5b 100644
+index dcb50c4d..038da5b7 100644
 --- a/src/jarabe/desktop/activitieslist.py
 +++ b/src/jarabe/desktop/activitieslist.py
 @@ -80,7 +80,8 @@ class ActivitiesTreeView(Gtk.TreeView):
@@ -297,7 +297,7 @@ index dcb50c4..038da5b 100644
  
  class ClearMessageBox(Gtk.Box):
 diff --git a/src/jarabe/desktop/favoriteslayout.py b/src/jarabe/desktop/favoriteslayout.py
-index 835f646..2551fde 100644
+index 835f6461..2551fdec 100644
 --- a/src/jarabe/desktop/favoriteslayout.py
 +++ b/src/jarabe/desktop/favoriteslayout.py
 @@ -200,6 +200,42 @@ class SpreadLayout(ViewLayout):
@@ -353,7 +353,7 @@ index 835f646..2551fde 100644
              new_height = child.measure(Gtk.Orientation.VERTICAL, -1)[1]
              child_allocation = Gdk.Rectangle()
 diff --git a/src/jarabe/desktop/favoritesview.py b/src/jarabe/desktop/favoritesview.py
-index 8f2d95a..9620fe4 100644
+index 8f2d95a3..9620fe46 100644
 --- a/src/jarabe/desktop/favoritesview.py
 +++ b/src/jarabe/desktop/favoritesview.py
 @@ -48,6 +48,7 @@ from jarabe.model import shell
@@ -425,7 +425,7 @@ index 8f2d95a..9620fe4 100644
      def create_palette(self):
          palette = FavoritePalette(self._activity_info, self._journal_entries)
 diff --git a/src/jarabe/desktop/groupbox.py b/src/jarabe/desktop/groupbox.py
-index 4044e53..046efe3 100644
+index 4044e531..046efe3c 100644
 --- a/src/jarabe/desktop/groupbox.py
 +++ b/src/jarabe/desktop/groupbox.py
 @@ -14,8 +14,10 @@
@@ -469,7 +469,7 @@ index 4044e53..046efe3 100644
          self.add(icon)
          self._friends[buddy_info.get_key()] = icon
 diff --git a/src/jarabe/desktop/homebox.py b/src/jarabe/desktop/homebox.py
-index 61ec984..11a12b7 100644
+index 61ec984e..11a12b72 100644
 --- a/src/jarabe/desktop/homebox.py
 +++ b/src/jarabe/desktop/homebox.py
 @@ -41,6 +41,7 @@ class HomeBox(Gtk.Box):
@@ -560,7 +560,7 @@ index 61ec984..11a12b7 100644
              raise ValueError('Invalid view: %r' % view)
  
 diff --git a/src/jarabe/desktop/homewindow.py b/src/jarabe/desktop/homewindow.py
-index c1a654e..9e45d05 100644
+index c1a654ea..9e45d051 100644
 --- a/src/jarabe/desktop/homewindow.py
 +++ b/src/jarabe/desktop/homewindow.py
 @@ -57,9 +57,11 @@ class HomeWindow(Gtk.Box):
@@ -743,7 +743,7 @@ index c1a654e..9e45d05 100644
  
      def do_dispose(self):
 diff --git a/src/jarabe/desktop/meshbox.py b/src/jarabe/desktop/meshbox.py
-index 21f5efd..886bfc7 100644
+index 21f5efdc..886bfc75 100644
 --- a/src/jarabe/desktop/meshbox.py
 +++ b/src/jarabe/desktop/meshbox.py
 @@ -22,6 +22,7 @@ import logging
@@ -846,7 +846,7 @@ index 21f5efd..886bfc7 100644
      # add AP to its corresponding network icon on the desktop,
      # creating one if it doesn't already exist
 diff --git a/src/jarabe/desktop/viewtoolbar.py b/src/jarabe/desktop/viewtoolbar.py
-index 0d1dab9..ebd01c1 100644
+index 0d1dab94..ebd01c1d 100644
 --- a/src/jarabe/desktop/viewtoolbar.py
 +++ b/src/jarabe/desktop/viewtoolbar.py
 @@ -19,20 +19,28 @@
@@ -1169,7 +1169,7 @@ index 0d1dab9..ebd01c1 100644
          logging.debug('adding FavoritesButton %d' % (i))
          self._favorites_buttons.append(FavoritesButton(i))
 diff --git a/src/jarabe/frame/activitiestray.py b/src/jarabe/frame/activitiestray.py
-index a2030be..ef19642 100644
+index a2030bed..ef196423 100644
 --- a/src/jarabe/frame/activitiestray.py
 +++ b/src/jarabe/frame/activitiestray.py
 @@ -356,10 +356,13 @@ class ActivitiesTray(HTray):
@@ -1190,7 +1190,7 @@ index a2030be..ef19642 100644
      def _activate_activity(self, home_activity):
          if home_activity not in self._buttons:
 diff --git a/src/jarabe/frame/eventarea.py b/src/jarabe/frame/eventarea.py
-index c86d91e..0222913 100644
+index c86d91ec..0222913b 100644
 --- a/src/jarabe/frame/eventarea.py
 +++ b/src/jarabe/frame/eventarea.py
 @@ -181,17 +181,12 @@ class EventArea(GObject.GObject):
@@ -1213,7 +1213,7 @@ index c86d91e..0222913 100644
              box.set_visible(False)
  
 diff --git a/src/jarabe/frame/frame.py b/src/jarabe/frame/frame.py
-index 3733002..736d966 100644
+index 37330029..736d9664 100644
 --- a/src/jarabe/frame/frame.py
 +++ b/src/jarabe/frame/frame.py
 @@ -92,8 +92,9 @@ class Frame(object):
@@ -1228,7 +1228,7 @@ index 3733002..736d966 100644
              shell_model._overlay.add_overlay(self._top_panel)
              shell_model._overlay.add_overlay(self._bottom_panel)
 diff --git a/src/jarabe/frame/framewindow.py b/src/jarabe/frame/framewindow.py
-index 879451b..5309a0b 100644
+index 879451b6..5309a0b1 100644
 --- a/src/jarabe/frame/framewindow.py
 +++ b/src/jarabe/frame/framewindow.py
 @@ -1,242 +1,245 @@
@@ -1720,7 +1720,7 @@ index 879451b..5309a0b 100644
 +    def _size_changed_cb(self, monitors, position, removed, added):
 +        self._update_size()
 diff --git a/src/jarabe/frame/friendstray.py b/src/jarabe/frame/friendstray.py
-index 40f660f..bcab229 100644
+index 40f660f5..bcab2290 100644
 --- a/src/jarabe/frame/friendstray.py
 +++ b/src/jarabe/frame/friendstray.py
 @@ -53,8 +53,17 @@ class FriendsTray(VTray):
@@ -1766,7 +1766,7 @@ index 40f660f..bcab229 100644
          if self._shared_activity is None:
              return
 diff --git a/src/jarabe/journal/bundlelauncher.py b/src/jarabe/journal/bundlelauncher.py
-index ef1097e..f13f825 100644
+index ef1097ea..f13f8259 100644
 --- a/src/jarabe/journal/bundlelauncher.py
 +++ b/src/jarabe/journal/bundlelauncher.py
 @@ -14,8 +14,6 @@
@@ -1793,7 +1793,7 @@ index ef1097e..f13f825 100644
 +    misc.launch(bundle, object_id=object_id)
      return True
 diff --git a/src/jarabe/journal/journalactivity.py b/src/jarabe/journal/journalactivity.py
-index fb2f23c..6b6aa47 100644
+index fb2f23cf..6b6aa475 100644
 --- a/src/jarabe/journal/journalactivity.py
 +++ b/src/jarabe/journal/journalactivity.py
 @@ -226,6 +226,7 @@ class JournalActivity(JournalWindow):
@@ -1826,7 +1826,7 @@ index fb2f23c..6b6aa47 100644
          self.project_metadata = None
          if self._editing_mode:
 diff --git a/src/jarabe/journal/journalwindow.py b/src/jarabe/journal/journalwindow.py
-index 3bd6095..20dcc7e 100644
+index 3bd6095e..20dcc7ed 100644
 --- a/src/jarabe/journal/journalwindow.py
 +++ b/src/jarabe/journal/journalwindow.py
 @@ -17,7 +17,7 @@
@@ -1861,7 +1861,7 @@ index 3bd6095..20dcc7e 100644
  
      def set_toolbar_box(self, toolbar):
 diff --git a/src/jarabe/journal/listmodel.py b/src/jarabe/journal/listmodel.py
-index 55b91f8..c630386 100644
+index 55b91f89..c6303863 100644
 --- a/src/jarabe/journal/listmodel.py
 +++ b/src/jarabe/journal/listmodel.py
 @@ -107,7 +107,11 @@ class ListModel(GObject.GObject, Gtk.TreeModel):
@@ -1878,7 +1878,7 @@ index 55b91f8..c630386 100644
          self.emit('ready')
  
 diff --git a/src/jarabe/journal/listview.py b/src/jarabe/journal/listview.py
-index e1219c4..37d7ee7 100644
+index e1219c47..37d7ee7c 100644
 --- a/src/jarabe/journal/listview.py
 +++ b/src/jarabe/journal/listview.py
 @@ -484,6 +484,7 @@ class BaseListView(Gtk.Box):
@@ -1890,7 +1890,7 @@ index e1219c4..37d7ee7 100644
          self._model = ListModel(self._query)
          self._model.connect('ready', self.__model_ready_cb)
 diff --git a/src/jarabe/journal/misc.py b/src/jarabe/journal/misc.py
-index 2a953dd..3f2dae2 100644
+index 2a953ddf..3f2dae2f 100644
 --- a/src/jarabe/journal/misc.py
 +++ b/src/jarabe/journal/misc.py
 @@ -308,6 +308,7 @@ def launch(bundle, activity_id=None, object_id=None, uri=None, color=None,
@@ -1902,7 +1902,7 @@ index 2a953dd..3f2dae2 100644
      activity_handle = ActivityHandle(activity_id=activity_id,
                                       object_id=object_id,
 diff --git a/src/jarabe/journal/model.py b/src/jarabe/journal/model.py
-index 7461342..e74af28 100644
+index 7461342c..e74af286 100644
 --- a/src/jarabe/journal/model.py
 +++ b/src/jarabe/journal/model.py
 @@ -222,8 +222,14 @@ class DatastoreResultSet(BaseResultSet):
@@ -1932,7 +1932,7 @@ index 7461342..e74af28 100644
  
  
 diff --git a/src/jarabe/main.py b/src/jarabe/main.py
-index f72ac44..d0bd82c 100755
+index f72ac442..d0bd82ca 100755
 --- a/src/jarabe/main.py
 +++ b/src/jarabe/main.py
 @@ -1,417 +1,527 @@
@@ -2881,7 +2881,7 @@ index f72ac44..d0bd82c 100755
 +shell.connect('activate', main)
 +shell.run(None)
 diff --git a/src/jarabe/model/bundleregistry.py b/src/jarabe/model/bundleregistry.py
-index 453d79e..10efbfc 100644
+index 453d79ed..10efbfc4 100644
 --- a/src/jarabe/model/bundleregistry.py
 +++ b/src/jarabe/model/bundleregistry.py
 @@ -16,6 +16,7 @@
@@ -2917,7 +2917,7 @@ index 453d79e..10efbfc 100644
          if installed is not None:
              if NormalizedVersion(installed.get_activity_version()) == \
 diff --git a/src/jarabe/model/session.py b/src/jarabe/model/session.py
-index 7bcf0d1..ccecab9 100644
+index 7bcf0d12..ccecab9a 100644
 --- a/src/jarabe/model/session.py
 +++ b/src/jarabe/model/session.py
 @@ -18,6 +18,7 @@ from gi.repository import GObject
@@ -3079,7 +3079,7 @@ index 7bcf0d1..ccecab9 100644
  def get_session_manager():
      global _session_manager
 diff --git a/src/jarabe/model/shell.py b/src/jarabe/model/shell.py
-index 902c43a..a0334dc 100644
+index 902c43a3..a0334dc4 100644
 --- a/src/jarabe/model/shell.py
 +++ b/src/jarabe/model/shell.py
 @@ -135,6 +135,14 @@ class Activity(GObject.GObject):
@@ -3289,7 +3289,7 @@ index 902c43a..a0334dc 100644
          activity_info = registry.get_bundle(service_name)
 diff --git a/src/jarabe/view/actions.py b/src/jarabe/view/actions.py
 new file mode 100644
-index 0000000..f9e3a45
+index 00000000..f9e3a451
 --- /dev/null
 +++ b/src/jarabe/view/actions.py
 @@ -0,0 +1,29 @@
@@ -3323,7 +3323,7 @@ index 0000000..f9e3a45
 +    model.set_zoom_level(model.ZOOM_HOME)
 +    return True
 diff --git a/src/jarabe/view/keyhandler.py b/src/jarabe/view/keyhandler.py
-index 39e04fa..5f1d943 100644
+index 39e04fa9..5f1d9439 100644
 --- a/src/jarabe/view/keyhandler.py
 +++ b/src/jarabe/view/keyhandler.py
 @@ -17,6 +17,7 @@
@@ -3484,7 +3484,7 @@ index 39e04fa..5f1d943 100644
          if key in _actions_table:
              action = _actions_table[key]
 diff --git a/src/jarabe/view/launcher.py b/src/jarabe/view/launcher.py
-index 3c81095..a61e3ce 100644
+index 3c810955..a61e3cef 100644
 --- a/src/jarabe/view/launcher.py
 +++ b/src/jarabe/view/launcher.py
 @@ -201,5 +201,9 @@ def _destroy_launcher(home_activity):
@@ -3499,7 +3499,7 @@ index 3c81095..a61e3ce 100644
 +            model.stack.set_visible_child_name("home")
  
 diff --git a/src/jarabe/view/service.py b/src/jarabe/view/service.py
-index c9e6d27..dd19390 100644
+index c9e6d277..dd19390a 100644
 --- a/src/jarabe/view/service.py
 +++ b/src/jarabe/view/service.py
 @@ -17,10 +17,12 @@

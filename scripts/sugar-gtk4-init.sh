@@ -41,8 +41,8 @@ printf '# name\turl\trequested-ref\tresolved-sha\tdate\n' > "$pins_tmp"
 printf '# name\turl\trequested-ref\tresolved-sha\tdate\n'
 
 declare -a specs=(
-    'sugar|https://github.com/sugarlabs/sugar.git|refs/pull/1106/head|beaae56c23acab8781525319d4da2884082ab0e7'
-    'sugar-toolkit-gtk4|https://github.com/sugarlabs/sugar-toolkit-gtk4.git|refs/heads/main|9d86a31862f6d676840ed755f109d4cd5bc7c2c6'
+    'sugar|https://github.com/sugarlabs/sugar.git|refs/pull/1106/head|ebbf483dd85f2ffad9ef10fdd241e85036a11173'
+    'sugar-toolkit-gtk4|https://github.com/sugarlabs/sugar-toolkit-gtk4.git|refs/heads/main|a162f18471cc29a29ef49126700b406c92d176cd'
     'sugar-artwork|https://github.com/sugarlabs/sugar-artwork.git|refs/heads/master|3c4854d3eec0ba9b02a9ad139462fd559e6c027d'
     'sugar-ext|https://github.com/sugarlabs/sugar-ext.git|refs/heads/main|563760e726fb33443dba5a9ce2c67b005da897d2'
     'sugar-datastore|https://github.com/sugarlabs/sugar-datastore.git|refs/heads/master|7aa97e791432d26007a9f16d4214b2085380edec'

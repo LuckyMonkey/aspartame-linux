@@ -1,5 +1,5 @@
 Aspartame downstream delta for sugar-toolkit-gtk4, rebased onto main at
-9d86a31862f6d676840ed755f109d4cd5bc7c2c6 (2026-10-22; PR #35 is merged).
+a162f18471cc29a29ef49126700b406c92d176cd (2026-12-29; PR #35 is merged).
 
 Conflict decisions taken during the rebase:
 - activity.py: keep set_visible(False) in _complete_close; upstream's
@@ -20,7 +20,7 @@ Downstream addition: ActivityToolbarButton exposes the Activity title as its
 accessible name (it is icon-only and has no tooltip palette).
 Regenerate with scripts/sugar-gtk4-rebase.sh; never hand-edit hunks.
 diff --git a/pyproject.toml b/pyproject.toml
-index eec44ae..e3814c7 100644
+index eec44aec..e3814c76 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
 @@ -51,6 +51,7 @@ Issues = "https://github.com/sugarlabs/sugar-toolkit-gtk4/issues"
@@ -32,7 +32,7 @@ index eec44ae..e3814c7 100644
  [tool.setuptools.package-data]
  sugar = ["*.css", "*.ui", "*.glade", "*.svg", "*.png", "graphics/icons/*.svg"]
 diff --git a/src/sugar4/activity/activity.py b/src/sugar4/activity/activity.py
-index ed7aa5d..d8a4873 100644
+index 19d38102..4a95a8a1 100644
 --- a/src/sugar4/activity/activity.py
 +++ b/src/sugar4/activity/activity.py
 @@ -196,6 +196,8 @@ from sugar4.graphics.alert import Alert
@@ -301,10 +301,10 @@ index ed7aa5d..d8a4873 100644
 +                application.quit()
 +
          # Power management for GTK4
-         # power.get_power_manager().shutdown()
+         power.get_power_manager().shutdown()
  
 diff --git a/src/sugar4/activity/activityfactory.py b/src/sugar4/activity/activityfactory.py
-index 414a784..f4edc95 100644
+index 414a7842..f4edc954 100644
 --- a/src/sugar4/activity/activityfactory.py
 +++ b/src/sugar4/activity/activityfactory.py
 @@ -1,372 +1,153 @@
@@ -803,7 +803,7 @@ index 414a784..f4edc95 100644
 +    logging.info("launched GTK4 Activity %s as PID %s", handle.activity_id, process.pid)
 +    return process
 diff --git a/src/sugar4/activity/activityinstance.py b/src/sugar4/activity/activityinstance.py
-index 29b4c50..a67ff06 100644
+index 29b4c500..a67ff066 100644
 --- a/src/sugar4/activity/activityinstance.py
 +++ b/src/sugar4/activity/activityinstance.py
 @@ -206,7 +206,13 @@ def main():
@@ -822,7 +822,7 @@ index 29b4c50..a67ff06 100644
  
 diff --git a/src/sugar4/activity/activityservice.py b/src/sugar4/activity/activityservice.py
 new file mode 100644
-index 0000000..18d360f
+index 00000000..18d360fc
 --- /dev/null
 +++ b/src/sugar4/activity/activityservice.py
 @@ -0,0 +1,39 @@
@@ -866,7 +866,7 @@ index 0000000..18d360f
 +        self._bus_name = None
 +        self._bus = None
 diff --git a/src/sugar4/activity/widgets.py b/src/sugar4/activity/widgets.py
-index 02640dc..a643ba0 100644
+index 02640dc3..a643ba0c 100644
 --- a/src/sugar4/activity/widgets.py
 +++ b/src/sugar4/activity/widgets.py
 @@ -20,7 +20,9 @@
@@ -1026,7 +1026,7 @@ index 02640dc..a643ba0 100644
      def __update_share_cb(self, activity):
          self.neighborhood.handler_block(self._neighborhood_handle)
 diff --git a/src/sugar4/graphics/icon.py b/src/sugar4/graphics/icon.py
-index 05fa2bb..60c1f5e 100644
+index 05fa2bb3..60c1f5e9 100644
 --- a/src/sugar4/graphics/icon.py
 +++ b/src/sugar4/graphics/icon.py
 @@ -264,7 +264,7 @@ class _IconBuffer:
@@ -1150,7 +1150,7 @@ index 05fa2bb..60c1f5e 100644
  
      if icon_paintable:
 diff --git a/src/sugar4/graphics/iconentry.py b/src/sugar4/graphics/iconentry.py
-index defd2ca..5380e6f 100644
+index defd2cab..5380e6f4 100644
 --- a/src/sugar4/graphics/iconentry.py
 +++ b/src/sugar4/graphics/iconentry.py
 @@ -97,7 +97,7 @@ class IconEntry(Gtk.Entry):
@@ -1163,7 +1163,7 @@ index defd2ca..5380e6f 100644
  
          if not icon_paintable:
 diff --git a/src/sugar4/graphics/menuitem.py b/src/sugar4/graphics/menuitem.py
-index 9c9e9fc..00cfa3d 100644
+index 9c9e9fcc..00cfa3d5 100644
 --- a/src/sugar4/graphics/menuitem.py
 +++ b/src/sugar4/graphics/menuitem.py
 @@ -100,6 +100,7 @@ class MenuItem(Gtk.Button):
@@ -1191,7 +1191,7 @@ index 9c9e9fc..00cfa3d 100644
  class MenuSeparator(Gtk.Separator):
      """
 diff --git a/src/sugar4/graphics/palette.py b/src/sugar4/graphics/palette.py
-index a0d5c14..9c31d51 100644
+index a0d5c14a..9c31d51e 100644
 --- a/src/sugar4/graphics/palette.py
 +++ b/src/sugar4/graphics/palette.py
 @@ -152,9 +152,11 @@ class Palette(PaletteWindow):
@@ -1254,7 +1254,7 @@ index a0d5c14..9c31d51 100644
              self._palette_box.append(self._secondary_box)
  
 diff --git a/src/sugar4/graphics/palettemenu.py b/src/sugar4/graphics/palettemenu.py
-index 548f1a9..9367df2 100644
+index 548f1a9c..9367df2b 100644
 --- a/src/sugar4/graphics/palettemenu.py
 +++ b/src/sugar4/graphics/palettemenu.py
 @@ -89,8 +89,7 @@ import gi
@@ -1288,7 +1288,7 @@ index 548f1a9..9367df2 100644
          # icon if specified
          if icon_name is not None:
 diff --git a/src/sugar4/graphics/palettewindow.py b/src/sugar4/graphics/palettewindow.py
-index d0df0e6..ad0dab3 100644
+index d0df0e62..ad0dab32 100644
 --- a/src/sugar4/graphics/palettewindow.py
 +++ b/src/sugar4/graphics/palettewindow.py
 @@ -123,6 +123,7 @@ class _PaletteMenuWidget(Gtk.Popover):
@@ -1348,7 +1348,7 @@ index d0df0e6..ad0dab3 100644
          self.emit("toggle-state")
  
 diff --git a/src/sugar4/graphics/radiopalette.py b/src/sugar4/graphics/radiopalette.py
-index e7758fb..14490e6 100644
+index e7758fb3..14490e61 100644
 --- a/src/sugar4/graphics/radiopalette.py
 +++ b/src/sugar4/graphics/radiopalette.py
 @@ -169,6 +169,9 @@ class RadioPalette(Palette):
@@ -1362,7 +1362,7 @@ index e7758fb..14490e6 100644
          button.connect("clicked", self._on_button_clicked)
  
 diff --git a/src/sugar4/graphics/toolbutton.py b/src/sugar4/graphics/toolbutton.py
-index 26ee771..b7d44c4 100644
+index 26ee7710..b7d44c4b 100644
 --- a/src/sugar4/graphics/toolbutton.py
 +++ b/src/sugar4/graphics/toolbutton.py
 @@ -50,14 +50,13 @@ Example:
@@ -1522,7 +1522,7 @@ index 26ee771..b7d44c4 100644
 -except Exception:
 -    pass
 diff --git a/src/sugar4/graphics/window.py b/src/sugar4/graphics/window.py
-index f8a0b58..df232cb 100644
+index f8a0b58d..df232cb4 100644
 --- a/src/sugar4/graphics/window.py
 +++ b/src/sugar4/graphics/window.py
 @@ -141,6 +141,13 @@ class Window(Gtk.ApplicationWindow):
@@ -1540,7 +1540,7 @@ index f8a0b58..df232cb 100644
          self._is_fullscreen = False
          self._unfullscreen_button = None
 diff --git a/src/sugar4/presence/activity.py b/src/sugar4/presence/activity.py
-index 15740cf..af86a3c 100644
+index 15740cf4..af86a3cb 100644
 --- a/src/sugar4/presence/activity.py
 +++ b/src/sugar4/presence/activity.py
 @@ -131,6 +131,7 @@ class Activity(GObject.GObject):
@@ -1651,7 +1651,7 @@ index 15740cf..af86a3c 100644
              share_activity_cb(self)
          else:
 diff --git a/src/sugar4/profile.py b/src/sugar4/profile.py
-index 9216f19..34f4809 100644
+index 9216f198..34f48093 100644
 --- a/src/sugar4/profile.py
 +++ b/src/sugar4/profile.py
 @@ -88,12 +88,12 @@ class Profile(object):

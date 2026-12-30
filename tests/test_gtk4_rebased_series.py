@@ -59,10 +59,10 @@ def test_build_applies_exactly_or_reports_drift():
 
 
 def test_pins_follow_upstream_heads_named_by_the_rebased_patches():
-    assert "refs/pull/1106/head|beaae56c23acab8781525319d4da2884082ab0e7" in INIT
-    assert "sugar-toolkit-gtk4.git|refs/heads/main|9d86a31862f6d676840ed755f109d4cd5bc7c2c6" in INIT
-    assert (PATCH_DIR / "0300-sugar-downstream-on-beaae56.patch").exists()
-    assert (PATCH_DIR / "0301-toolkit-downstream-on-9d86a31.patch").exists()
+    assert "refs/pull/1106/head|ebbf483dd85f2ffad9ef10fdd241e85036a11173" in INIT
+    assert "sugar-toolkit-gtk4.git|refs/heads/main|a162f18471cc29a29ef49126700b406c92d176cd" in INIT
+    assert (PATCH_DIR / "0300-sugar-downstream-on-ebbf483.patch").exists()
+    assert (PATCH_DIR / "0301-toolkit-downstream-on-a162f18.patch").exists()
 
 
 def test_repin_preserves_and_replaces_a_dirty_checkout():
@@ -120,7 +120,7 @@ def _class_duplicates(source):
 def test_shell_service_defines_each_navigation_action_once():
     """A trailing duplicate silently replaced ShowNeighborhood/ShowGroup with
     versions that neither closed Settings nor cleared the active Activity."""
-    patch = (PATCH_DIR / "0300-sugar-downstream-on-beaae56.patch").read_text()
+    patch = (PATCH_DIR / "0300-sugar-downstream-on-ebbf483.patch").read_text()
     service = patch.split("+++ b/src/jarabe/view/service.py", 1)[1].split("\ndiff --git", 1)[0]
     for action in ("ShowNeighborhood", "ShowGroup", "ShowControlPanel"):
         assert service.count(f"def {action}(self):") <= 1, action
@@ -138,7 +138,7 @@ def test_overlay_and_activities_have_no_shadowed_methods():
 def test_shell_finds_the_gtk4_theme_in_the_runtime_prefix():
     """Upstream's setup_theme looks only in /usr/share; Aspartame installs the
     GTK4 theme under its prefix. Missing it left palettes white on white."""
-    patch = (PATCH_DIR / "0300-sugar-downstream-on-beaae56.patch").read_text()
+    patch = (PATCH_DIR / "0300-sugar-downstream-on-ebbf483.patch").read_text()
     assert "GLib.get_system_data_dirs()" in patch
     assert "+    gtk_settings.set_property('gtk-theme-name', sugar_theme)" in patch
 
@@ -147,7 +147,7 @@ def test_toggle_palettes_open_once_and_stay_open():
     """Share's toggle palette opened and closed in one click after the re-pin:
     three handlers toggled it, ToolButton then hid it as a tooltip, and the
     hover detector closed it when the pointer was elsewhere."""
-    patch = (PATCH_DIR / "0301-toolkit-downstream-on-9d86a31.patch").read_text()
+    patch = (PATCH_DIR / "0301-toolkit-downstream-on-a162f18.patch").read_text()
     assert "if now - getattr(self, \"_last_toggle_time\", 0) < 150000:" in patch
     assert "self._toggled_open = True" in patch
     assert 'if getattr(self, "_toggled_open", False):' in patch
@@ -157,5 +157,5 @@ def test_toggle_palettes_open_once_and_stay_open():
 def test_join_completes_when_only_self_is_visible():
     """A Salut room shows the owner only after MembersChanged; the peer's
     join must still complete (it previously timed out in phase=join)."""
-    patch = (PATCH_DIR / "0301-toolkit-downstream-on-9d86a31.patch").read_text()
+    patch = (PATCH_DIR / "0301-toolkit-downstream-on-a162f18.patch").read_text()
     assert "+            if not self._joined:\n+                self._add_initial_buddies([])" in patch

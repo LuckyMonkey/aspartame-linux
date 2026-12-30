@@ -15,7 +15,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "tests/gtk4_harness"
-TOOLKIT = (ROOT / "patches/gtk4-preview/0301-toolkit-downstream-on-9d86a31.patch").read_text()
+TOOLKIT = (ROOT / "patches/gtk4-preview/0301-toolkit-downstream-on-a162f18.patch").read_text()
 
 
 def _gtk4_usable():

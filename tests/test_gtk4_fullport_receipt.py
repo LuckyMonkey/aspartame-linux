@@ -36,7 +36,7 @@ def test_pippy_ctrl_tab_leaves_the_editor():
 
 
 def test_activity_toolbar_button_has_an_accessible_name():
-    patch = (ROOT / 'patches/gtk4-preview/0301-toolkit-downstream-on-9d86a31.patch').read_text()
+    patch = (ROOT / 'patches/gtk4-preview/0301-toolkit-downstream-on-a162f18.patch').read_text()
     assert '+    def _set_accessible_title(self, metadata):' in patch
     assert '[metadata.get("title", "Activity")])' in patch
 

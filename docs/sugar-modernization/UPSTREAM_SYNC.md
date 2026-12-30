@@ -1,17 +1,18 @@
 # Upstream sync
 
 The shell pin uses the official Sugar Labs pull-request ref (Sugar PR #1106,
-`beaae56`). sugar-toolkit-gtk4 PR #35 merged, so the toolkit now follows
-`main` (`9d86a31`). The resolved SHAs are still recorded so a preview is
+`ebbf483`). sugar-toolkit-gtk4 PR #35 merged, so the toolkit now follows
+`main` (`a162f18`). The resolved SHAs are still recorded so a preview is
 reproducible even if a branch advances.
 
-## Rebased series (re-pinned 2026-10-22)
+## Rebased series (re-pinned 2026-12-29)
 
 Sugar and the toolkit each carry one rebased downstream delta:
-`0300-sugar-downstream-on-beaae56.patch` and
-`0301-toolkit-downstream-on-9d86a31.patch`. They were generated from the
+`0300-sugar-downstream-on-ebbf483.patch` and
+`0301-toolkit-downstream-on-a162f18.patch`. They were generated from the
 qualified guest checkout (October 5 build plus 0058, 0112z and 0203), then
-rebased with `git rebase --onto`. Conflict decisions are recorded in each
+rebased with `git rebase --onto`: on 2026-10-22, and on 2026-12-29 without
+conflicts. Conflict decisions are recorded in each
 patch header. The 132 individual patches they replace stay under
 `patches/gtk4-preview/folded/` for provenance.
 `tests/test_gtk4_rebased_series.py` fails if a rebase drops a folded
