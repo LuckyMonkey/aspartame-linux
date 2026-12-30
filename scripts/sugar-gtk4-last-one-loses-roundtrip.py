@@ -45,7 +45,7 @@ def main():
         assert shell.StopActivity(aid); wait_for("exit", lambda: not Path(f"/proc/{pid}").exists()); assert not bus.name_has_owner("org.laptop.Activity" + aid); assert not shell.ActivateActivity(aid)
     pid, aid, node = launch(); stop(pid, aid)
     rows, _ = store.find(dbus.Dictionary({"activity_id": aid}, signature="sv"), dbus.Array(["uid"], signature="s")); assert len(rows) == 1
-    uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps({"pile": 7}) + "\n")
-    pid, aid, node = launch(uid, "7 tokens remain"); assert "7 tokens remain" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid)
+    uid = str(rows[0]["uid"]); filename = Path(str(store.get_filename(uid))); filename.write_text(json.dumps({"size": 13, "count": 7, "level": 1, "player": 0}) + "\n")
+    pid, aid, node = launch(uid, "7 sticks left"); assert "7 sticks left" in Atspi.Text.get_text(node, 0, -1); stop(pid, aid)
     print("last-one-loses-roundtrip=PASS resume=PASS cleanup=PASS", flush=True)
 if __name__ == "__main__": main()

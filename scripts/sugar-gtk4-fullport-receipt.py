@@ -190,6 +190,14 @@ CANDIDATES = {
         "payload": ['"guesses": [[0, 1, 2]]', '"difficulty": 1'],
         "resume": (None, "Guess 2 of 10"),
     },
+    "last-one-loses": {
+        "bundle": "org.olpc-france.LOLActivity",
+        "marker": "lolactivity4.LastOneLosesActivity",
+        "steps": [("focus", "Sticks, 1 of 13, not chosen"), ("key", "2"), ("key", "RET"),
+                  ("match", r"^The computer took \d\. Your turn")],
+        "payload": ['"player": 0', '"size": 13'],
+        "resume": (None, "Your turn: choose one to three sticks"),
+    },
 }
 CORRUPT = b"\xff\xfe not a valid payload \xc3\x28\n"
 
