@@ -30,12 +30,21 @@ export ASPARTAME_PKG_REPO=/mnt/aspartame-artifacts/repo
 mkdir -p "$ASPARTAME_PKG_REPO"
 "$repo/scripts/build-sugar-toolkit-package.sh"
 
+# mkarchiso has no hook between installing packages and compressing the image.
+# Drop the downloads (about 2 GB) at that point: small build disks need the room.
+cat > /usr/local/bin/mksquashfs <<'EOF'
+#!/bin/sh
+rm -rf /var/cache/pacman/pkg/*
+exec /usr/bin/mksquashfs "$@"
+EOF
+chmod 0755 /usr/local/bin/mksquashfs
+export PATH="/usr/local/bin:$PATH"
+
 PROFILE=$repo/archiso/aspartame OUT_DIR=/out WORK_DIR=/work/mkarchiso \
     GTK4_PREVIEW_ARCHIVE=$archive "$repo/scripts/build-iso.sh"
 
 owner=${HOST_OWNER:-0:0}
 chown "$owner" /out/aspartame-*.iso
-{ cat /etc/aspartame-build-container
-  pacman -Q --root /work/mkarchiso/x86_64/airootfs \
-      --dbpath /work/mkarchiso/x86_64/airootfs/var/lib/pacman; } > /tmp/packages.txt
+{ cat /etc/aspartame-build-container; cat /work/mkarchiso/iso/arch/pkglist.x86_64.txt; } \
+    > /tmp/packages.txt
 install -m 0644 -o "${owner%:*}" -g "${owner#*:}" /tmp/packages.txt /out/iso-packages.txt

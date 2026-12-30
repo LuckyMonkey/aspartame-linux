@@ -14,8 +14,6 @@ COPY packages.x86_64 /usr/local/share/aspartame-packages.x86_64
 # Left out of the container because no build step uses them: the kernel, the
 # firmware and Firefox. mkarchiso still installs them into the image.
 # sugar-toolkit-gtk3 is rebuilt locally (stock arrives as a dependency).
-# pacman -Scc declines to empty the cache under --noconfirm; the packages stay
-# and mkarchiso reuses them.
 RUN set -eu; \
     if [ -n "$ARCH_SNAPSHOT" ]; then \
         echo "Server = https://archive.archlinux.org/repos/$ARCH_SNAPSHOT/\$repo/os/\$arch" \
@@ -26,6 +24,6 @@ RUN set -eu; \
         grep -vxE 'linux|linux-firmware|firefox|sugar-toolkit-gtk3'); \
     pacman -Syyuu --noconfirm; \
     pacman -S --needed --noconfirm archiso git $packages; \
-    pacman -Scc --noconfirm; \
+    rm -rf /var/cache/pacman/pkg/*; \
     useradd --create-home --shell /bin/bash aspartame; \
     printf 'snapshot=%s\n' "${ARCH_SNAPSHOT:-current}" > /etc/aspartame-build-container
